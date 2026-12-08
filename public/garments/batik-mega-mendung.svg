@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#f5f1e8"/>
+  <defs>
+    <pattern id="mega" width="90" height="46" patternUnits="userSpaceOnUse">
+      <rect width="90" height="46" fill="#f7f3e8"/>
+      <path d="M0 46 Q22 12 45 34 Q68 12 90 46" fill="none" stroke="#1f3a5f" stroke-width="5"/>
+      <path d="M0 30 Q22 2 45 20 Q68 2 90 30" fill="none" stroke="#2e6f7e" stroke-width="4"/>
+      <circle cx="45" cy="38" r="3" fill="#c96f4a"/>
+    </pattern>
+  </defs>
+  <!-- short-sleeve batik shirt, flat lay -->
+  <g>
+    <!-- sleeves -->
+    <path d="M170 210 L95 250 L130 330 L195 295 Z" fill="url(#mega)" stroke="#1f3a5f" stroke-width="3"/>
+    <path d="M430 210 L505 250 L470 330 L405 295 Z" fill="url(#mega)" stroke="#1f3a5f" stroke-width="3"/>
+    <!-- body -->
+    <path d="M190 180 L410 180 L430 210 L420 640 L180 640 L170 210 Z" fill="url(#mega)" stroke="#1f3a5f" stroke-width="3"/>
+    <!-- collar -->
+    <path d="M262 180 L300 215 L338 180 L338 162 L262 162 Z" fill="#e9e2cf" stroke="#1f3a5f" stroke-width="3"/>
+    <path d="M300 215 L300 640" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="1 0"/>
+    <!-- placket + buttons -->
+    <rect x="292" y="215" width="16" height="425" fill="#e9e2cf" stroke="#1f3a5f" stroke-width="2"/>
+    <circle cx="300" cy="270" r="7" fill="#f7f3e8" stroke="#1f3a5f" stroke-width="2"/>
+    <circle cx="300" cy="350" r="7" fill="#f7f3e8" stroke="#1f3a5f" stroke-width="2"/>
+    <circle cx="300" cy="430" r="7" fill="#f7f3e8" stroke="#1f3a5f" stroke-width="2"/>
+    <circle cx="300" cy="510" r="7" fill="#f7f3e8" stroke="#1f3a5f" stroke-width="2"/>
+    <!-- chest pocket -->
+    <rect x="345" y="300" width="52" height="62" rx="4" fill="#efe8d6" stroke="#1f3a5f" stroke-width="2"/>
+  </g>
+</svg>

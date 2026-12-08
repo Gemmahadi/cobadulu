@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CobaDulu — Coba dulu, baru beli | AI Fitting Room</title>
+<meta name="description" content="Coba pakaian di badanmu sendiri sebelum beli. Upload fotomu, pilih pakaian, lihat hasil try-on AI. Ditenagai Clothsy AI try-on API.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/">👗 <span>Coba<strong>Dulu</strong></span></a>
+    <p class="tagline">Coba dulu, baru beli.</p>
+    <div class="top-actions">
+      <span id="modeBadge" class="badge badge-wait">mengecek mode…</span>
+      <button id="cartBtn" class="btn btn-ghost" type="button">🛒 Keranjang <span id="cartCount" class="count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Belanja baju online tanpa tebak-tebakan.</h1>
+    <p>Upload fotomu, pilih pakaian, dan lihat pakaian itu <strong>di badanmu sendiri</strong> sebelum checkout — supaya tidak salah ukuran dan tidak retur.</p>
+    <ol class="steps">
+      <li><b>1</b> Foto kamu</li>
+      <li><b>2</b> Pilih pakaian</li>
+      <li><b>3</b> Lihat hasil try-on AI</li>
+    </ol>
+    <p class="track">Track: <strong>Try-On Commerce</strong> · HackTheFashion Global'26 · Ditenagai <strong>Clothsy AI try-on API</strong></p>
+  </section>
+
+  <div id="demoBanner" class="banner banner-demo" hidden>
+    <strong>Mode demo.</strong> API key Clothsy belum terpasang di server, jadi hasil try-on di bawah ini
+    <strong>simulasi ber-watermark — bukan hasil AI</strong>. Pasang <code>CLOTHSY_API_KEY</code> untuk try-on sungguhan.
+  </div>
+  <div id="liveBanner" class="banner banner-live" hidden>
+    <strong>Mode live.</strong> Try-on diproses oleh Clothsy AI. Foto diproses maksimal 35 hari lalu dihapus oleh Clothsy.
+  </div>
+
+  <section class="panel" id="step1">
+    <h2><span class="stepnum">1</span> Foto kamu</h2>
+    <p class="hint">Foto satu orang dewasa, seluruh badan terlihat, menghadap kamera, latar polos. Maks 4 MB. Foto tidak disimpan di server kami — hanya diteruskan ke Clothsy untuk try-on ini.</p>
+    <div class="uploader">
+      <label class="dropzone" id="personDrop">
+        <input type="file" id="personInput" accept="image/jpeg,image/png" hidden>
+        <span class="dz-icon">📸</span>
+        <span class="dz-text"><strong>Klik atau seret foto ke sini</strong><br>JPG/PNG, maks 4 MB</span>
+      </label>
+      <div class="preview" id="personPreview" hidden>
+        <img id="personImg" alt="Foto kamu">
+        <button class="btn btn-ghost btn-small" id="personRemove" type="button">Ganti foto</button>
+      </div>
+    </div>
+    <button class="btn btn-link" id="sampleBtn" type="button">Atau pakai ilustrasi contoh (untuk menguji alur, bukan foto asli)</button>
+    <label class="consent">
+      <input type="checkbox" id="consentBox">
+      <span>Saya orang dewasa di foto ini (atau punya izinnya), dan saya setuju foto ini dipakai untuk satu kali try-on AI. <strong>Tidak untuk foto anak di bawah umur.</strong></span>
+    </label>
+  </section>
+
+  <section class="panel" id="step2">
+    <h2><span class="stepnum">2</span> Pilih pakaian</h2>
+    <p class="hint">Dari katalog CobaDulu, atau upload foto pakaianmu sendiri (foto produk berlatar polos paling bagus).</p>
+    <div class="grid" id="catalogueGrid"></div>
+    <div class="own-garment">
+      <label class="dropzone dropzone-small" id="garmentDrop">
+        <input type="file" id="garmentInput" accept="image/jpeg,image/png" hidden>
+        <span class="dz-text"><strong>＋ Upload foto pakaian sendiri</strong></span>
+      </label>
+      <div class="preview" id="garmentPreview" hidden>
+        <img id="garmentImg" alt="Pakaian sendiri">
+        <button class="btn btn-ghost btn-small" id="garmentRemove" type="button">Batalkan</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="step3">
+    <h2><span class="stepnum">3</span> Ukuran &amp; coba</h2>
+    <div class="size-row" id="sizeRow" role="group" aria-label="Ukuran">
+      <button type="button" data-size="S">S</button>
+      <button type="button" data-size="M" class="active">M</button>
+      <button type="button" data-size="L">L</button>
+      <button type="button" data-size="XL">XL</button>
+    </div>
+    <p class="hint" id="fitNote">Pilih pakaian dulu untuk melihat catatan fit.</p>
+    <button class="btn btn-primary btn-big" id="tryBtn" type="button" disabled>Coba di badanku ✨</button>
+    <p class="hint" id="tryHint">Lengkapi langkah 1–2 dan centang persetujuan untuk mencoba.</p>
+  </section>
+
+  <section class="panel" id="resultPanel" hidden>
+    <h2>Hasil try-on</h2>
+    <p class="hint" id="resultCaption">Geser pembatas untuk membandingkan sebelum / sesudah.</p>
+    <div class="compare" id="compareBox">
+      <img id="afterImg" alt="Hasil try-on">
+      <img id="beforeImg" alt="Foto asli">
+      <div class="compare-handle" id="compareHandle"><span>◂ ▸</span></div>
+      <span class="compare-tag tag-before">SEBELUM</span>
+      <span class="compare-tag tag-after">SESUDAH · AI</span>
+    </div>
+    <p class="ai-note">Hasil dibuat AI (Clothsy). Warna dan lipatan bisa sedikit berbeda dari aslinya — cek detail produk sebelum beli.</p>
+    <div class="result-actions">
+      <button class="btn btn-primary" id="saveLookBtn" type="button">💾 Simpan ke Lookbook</button>
+      <a class="btn" id="downloadBtn" href="#" download="cobadulu-tryon.jpg">⬇ Unduh hasil</a>
+      <button class="btn" id="addCartBtn" type="button">🛒 + Keranjang</button>
+      <button class="btn btn-ghost" id="againBtn" type="button">Coba pakaian lain</button>
+    </div>
+  </section>
+
+  <section class="panel" id="lookbookPanel">
+    <h2>Lookbook kamu</h2>
+    <p class="hint">Hasil try-on yang kamu simpan — tersimpan di browser ini saja.</p>
+    <div class="lookbook" id="lookbookGrid"><p class="empty">Belum ada look tersimpan.</p></div>
+  </section>
+</main>
+
+<div class="overlay" id="progressOverlay" hidden>
+  <div class="progress-card">
+    <div class="spinner"></div>
+    <h3>Sedang mencoba pakaian…</h3>
+    <ol class="progress-steps" id="progressSteps">
+      <li data-stage="upload-person">Mengunggah fotomu</li>
+      <li data-stage="upload-garment">Menyiapkan pakaian</li>
+      <li data-stage="tryon">AI memasangkan pakaian</li>
+      <li data-stage="polling">Menyelesaikan gambar</li>
+    </ol>
+    <p class="hint">Biasanya di bawah 30 detik. Jangan tutup halaman ini.</p>
+  </div>
+</div>
+
+<aside class="drawer" id="cartDrawer" hidden>
+  <div class="drawer-card">
+    <h3>Keranjang <button class="btn btn-ghost btn-small" id="cartClose" type="button">✕ Tutup</button></h3>
+    <ul id="cartItems"></ul>
+    <p class="cart-total">Total: <strong id="cartTotal">Rp 0</strong></p>
+    <button class="btn btn-primary" id="checkoutBtn" type="button">Checkout (demo)</button>
+    <p class="hint" id="checkoutMsg" hidden>Ini demo — belum ada pembayaran sungguhan. Di toko asli, tombol ini lanjut ke pembayaran.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" hidden></div>
+
+<footer class="wrap footer">
+  <p><strong>CobaDulu</strong> — proyek HackTheFashion Global'26 (Devpost) oleh GEMMA WORKS, Indonesia. Ditenagai <strong>Clothsy AI try-on API</strong> (FabricVTON).</p>
+  <p>Privasi: foto hanya dipakai untuk try-on yang kamu minta. Clothsy menyimpan foto yang diunggah maksimal 35 hari lalu menghapusnya. Jangan unggah foto orang lain tanpa izin, dan jangan unggah foto anak di bawah umur.</p>
+  <p>Katalog memakai ilustrasi produk yang digambar sendiri; untuk hasil try-on terbaik, upload foto produk asli berlatar polos.</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

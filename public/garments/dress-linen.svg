@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#f5f1e8"/>
+  <g stroke="#8a4a2e" stroke-width="3">
+    <!-- sleeves -->
+    <path d="M205 210 L140 240 L175 320 L225 300 Z" fill="#c96f4a"/>
+    <path d="M395 210 L460 240 L425 320 L375 300 Z" fill="#c96f4a"/>
+    <!-- dress: bodice + A-line skirt -->
+    <path d="M220 180 L380 180 L395 215 L375 330 L440 640 L160 640 L225 330 L205 215 Z" fill="#c96f4a"/>
+    <!-- neckline -->
+    <path d="M255 180 Q300 215 345 180" fill="none" stroke="#8a4a2e" stroke-width="4"/>
+    <!-- waist seam -->
+    <path d="M222 330 L378 330" stroke="#8a4a2e" stroke-width="3"/>
+    <!-- waist tie -->
+    <path d="M222 330 L378 330" stroke="#e8a87c" stroke-width="10"/>
+    <path d="M300 330 L300 360" stroke="#e8a87c" stroke-width="6"/>
+    <!-- skirt pleats -->
+    <path d="M270 340 L250 630 M300 340 L300 630 M330 340 L350 630" stroke="#b25a38" stroke-width="2" fill="none"/>
+    <!-- hem -->
+    <path d="M160 640 L440 640" stroke="#8a4a2e" stroke-width="4"/>
+  </g>
+</svg>

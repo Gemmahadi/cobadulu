@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#f5f1e8"/>
+  <g stroke="#a67c1e" stroke-width="3">
+    <!-- sleeves -->
+    <path d="M180 215 L110 255 L145 335 L205 305 Z" fill="#d9a441"/>
+    <path d="M420 215 L490 255 L455 335 L395 305 Z" fill="#d9a441"/>
+    <!-- body -->
+    <path d="M195 185 L405 185 L425 215 L415 640 L185 640 L175 215 Z" fill="#d9a441"/>
+    <!-- crew neck -->
+    <path d="M255 185 Q300 225 345 185" fill="none" stroke="#a67c1e" stroke-width="5"/>
+    <path d="M255 185 Q300 212 345 185" fill="none" stroke="#f5f1e8" stroke-width="3"/>
+    <!-- hem + sleeve hems -->
+    <path d="M185 615 L415 615" stroke="#a67c1e" stroke-width="3"/>
+    <path d="M145 315 L205 305 M395 305 L455 315" stroke="#a67c1e" stroke-width="3"/>
+    <!-- small chest logo -->
+    <circle cx="345" cy="290" r="14" fill="none" stroke="#f5f1e8" stroke-width="3"/>
+    <text x="345" y="296" font-size="16" text-anchor="middle" fill="#f5f1e8" font-family="sans-serif" stroke="none">C</text>
+  </g>
+</svg>

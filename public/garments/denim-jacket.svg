@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#f5f1e8"/>
+  <g stroke="#24405e" stroke-width="3">
+    <!-- sleeves -->
+    <path d="M178 205 L105 245 L150 420 L205 400 Z" fill="#3b5f8a"/>
+    <path d="M422 205 L495 245 L450 420 L395 400 Z" fill="#3b5f8a"/>
+    <!-- body -->
+    <path d="M195 180 L405 180 L425 215 L415 640 L185 640 L175 215 Z" fill="#3b5f8a"/>
+    <!-- collar / lapels -->
+    <path d="M255 180 L300 235 L345 180 L345 160 L255 160 Z" fill="#2c4a6e"/>
+    <path d="M255 180 L285 260 L300 235 Z" fill="#4a7396"/>
+    <path d="M345 180 L315 260 L300 235 Z" fill="#4a7396"/>
+    <!-- center buttons -->
+    <line x1="300" y1="235" x2="300" y2="640" stroke="#24405e" stroke-width="2"/>
+    <circle cx="300" cy="290" r="8" fill="#d8c08a" stroke="#24405e" stroke-width="2"/>
+    <circle cx="300" cy="380" r="8" fill="#d8c08a" stroke="#24405e" stroke-width="2"/>
+    <circle cx="300" cy="470" r="8" fill="#d8c08a" stroke="#24405e" stroke-width="2"/>
+    <circle cx="300" cy="560" r="8" fill="#d8c08a" stroke="#24405e" stroke-width="2"/>
+    <!-- chest pockets -->
+    <rect x="215" y="300" width="58" height="52" rx="4" fill="#33567e"/>
+    <rect x="327" y="300" width="58" height="52" rx="4" fill="#33567e"/>
+    <line x1="215" y1="316" x2="273" y2="316" stroke="#d8c08a" stroke-width="2"/>
+    <line x1="327" y1="316" x2="385" y2="316" stroke="#d8c08a" stroke-width="2"/>
+    <!-- side pockets -->
+    <rect x="205" y="480" width="52" height="70" rx="6" fill="#33567e"/>
+    <rect x="343" y="480" width="52" height="70" rx="6" fill="#33567e"/>
+    <!-- topstitch -->
+    <path d="M195 620 L405 620" stroke="#d8c08a" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M150 400 L205 400 M395 400 L450 400" stroke="#d8c08a" stroke-width="2"/>
+  </g>
+</svg>

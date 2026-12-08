@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#f5f1e8"/>
+  <g stroke="#5c6b4e" stroke-width="3">
+    <!-- hood behind -->
+    <path d="M225 190 Q300 95 375 190 Q360 235 300 235 Q240 235 225 190 Z" fill="#7d8f6d"/>
+    <path d="M245 190 Q300 125 355 190 Q340 215 300 215 Q260 215 245 190 Z" fill="#6b7d5c"/>
+    <!-- sleeves -->
+    <path d="M185 230 L115 270 L155 430 L210 410 Z" fill="#8a9b7a"/>
+    <path d="M415 230 L485 270 L445 430 L390 410 Z" fill="#8a9b7a"/>
+    <!-- body -->
+    <path d="M195 200 L405 200 L425 235 L415 640 L185 640 L175 235 Z" fill="#8a9b7a"/>
+    <!-- neckline -->
+    <path d="M255 200 Q300 240 345 200" fill="none" stroke="#5c6b4e" stroke-width="4"/>
+    <!-- drawstrings -->
+    <line x1="282" y1="232" x2="278" y2="300" stroke="#f5f1e8" stroke-width="6" stroke-linecap="round"/>
+    <line x1="318" y1="232" x2="322" y2="300" stroke="#f5f1e8" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="278" cy="306" r="5" fill="#f5f1e8"/>
+    <circle cx="322" cy="306" r="5" fill="#f5f1e8"/>
+    <!-- kangaroo pocket -->
+    <path d="M225 470 L375 470 L395 620 L205 620 Z" fill="#7d8f6d"/>
+    <line x1="225" y1="470" x2="205" y2="620" stroke="#5c6b4e" stroke-width="2"/>
+    <line x1="375" y1="470" x2="395" y2="620" stroke="#5c6b4e" stroke-width="2"/>
+    <!-- hem + cuffs -->
+    <path d="M185 620 L415 620" stroke="#5c6b4e" stroke-width="3"/>
+    <path d="M155 410 L210 410 M390 410 L445 410" stroke="#5c6b4e" stroke-width="3"/>
+  </g>
+</svg>
